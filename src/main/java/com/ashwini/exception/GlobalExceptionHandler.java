@@ -14,30 +14,16 @@ public class GlobalExceptionHandler {
     //Handle Specific Exception - AccountException
 
     @ExceptionHandler(AccountException.class)
-    public ResponseEntity<ErrorDetails> handleAccountException(AccountException exception,
-                                                               WebRequest webRequest) {
-        ErrorDetails errorDetails = new ErrorDetails(
-                LocalDateTime.now(),
-                exception.getMessage(),
-                webRequest.getDescription(false),
-                "ACCOUNT_NOT_FOUND"
-        );
-
+    public ResponseEntity<ErrorDetails> handleAccountException(AccountException exception, WebRequest webRequest) {
+        ErrorDetails errorDetails = new ErrorDetails(LocalDateTime.now(), exception.getMessage(), webRequest.getDescription(false), "ACCOUNT_NOT_FOUND");
         return new ResponseEntity<>(errorDetails, HttpStatus.NOT_FOUND);
     }
 
     // Handle Generic exception
     @ExceptionHandler(Exception.class)
-    public ResponseEntity<ErrorDetails> handleGenericException(Exception exception,
-                                                               WebRequest webRequest)
-    {
-        ErrorDetails errorDetails = new ErrorDetails(
-                LocalDateTime.now(),
-                exception.getMessage(),
-                webRequest.getDescription(false),
-                "INTERNAL_SERVER_ERROR"
-        );
-        return new ResponseEntity<> (errorDetails, HttpStatus.INTERNAL_SERVER_ERROR);
+    public ResponseEntity<ErrorDetails> handleGenericException(Exception exception, WebRequest webRequest) {
+        ErrorDetails errorDetails = new ErrorDetails(LocalDateTime.now(), exception.getMessage(), webRequest.getDescription(false), "INTERNAL_SERVER_ERROR");
+        return new ResponseEntity<>(errorDetails, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
 }
